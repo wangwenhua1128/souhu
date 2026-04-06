@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>把搜狐讲给露露 · 四幕完整版</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(180deg, #0f1530 0%, #1a2354 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .global-title {
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: -0.3px;
+            white-space: nowrap;          /* 强制一行显示 */
+            margin-bottom: 40px;
+        }
+        /* 手机屏幕过窄时，稍微缩小字体，但仍保持一行 */
+        @media (max-width: 480px) {
+            .global-title {
+                font-size: 20px;
+            }
+        }
+        .poster {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        .sub-title {
+            color: #c4b5fd;
+            font-size: 20px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .phone {
+            max-width: 430px;
+            width: 100%;
+            background: #f5f5f5;
+            border-radius: 36px;
+            box-shadow: 0 25px 70px -12px rgba(0,0,0,0.45);
+            overflow: hidden;
+        }
+        .status-bar {
+            background: #f5f5f5;
+            padding: 12px 16px 6px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1c1c1e;
+            border-bottom: 0.5px solid #dbdbdb;
+        }
+        .chat-header {
+            background: #f5f5f5;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 0.5px solid #dbdbdb;
+        }
+        .back-arrow { font-size: 24px; cursor: default; }
+        .avatar {
+            width: 36px; height: 36px; background: #07c160; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 18px;
+        }
+        .chat-name { font-weight: 600; font-size: 17px; flex: 1; }
+        .menu-icon { font-size: 22px; }
+        .chat-area {
+            background: #f5f5f5;
+            padding: 16px 12px 24px;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+        }
+        .message-row { display: flex; width: 100%; }
+        .my-message { justify-content: flex-end; }
+        .other-message { justify-content: flex-start; }
+        .bubble {
+            max-width: 80%;
+            padding: 10px 12px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.45;
+            word-wrap: break-word;
+        }
+        .my-bubble {
+            background: linear-gradient(135deg, #3b5bfd, #6a7dff);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .other-bubble {
+            background: white;
+            color: #111;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 0.5px rgba(0,0,0,0.05);
+        }
+        .message-meta {
+            font-size: 10px;
+            color: #8e8e93;
+            margin-top: 4px;
+            margin-left: 12px;
+            margin-right: 12px;
+        }
+        .other-name {
+            font-size: 11px;
+            color: #8e8e93;
+            margin-bottom: 2px;
+            margin-left: 12px;
+        }
+        .system-tip {
+            text-align: center;
+            font-size: 11px;
+            color: #8e8e93;
+            margin: 8px 0;
+            font-style: italic;
+        }
+        .input-bar {
+            background: #f5f5f5;
+            border-top: 0.5px solid #dbdbdb;
+            padding: 8px 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .input-field {
+            background: white;
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 20px;
+            color: #8e8e93;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="global-title">露露，今晚我想认真跟你炫耀一下</div>
+
+    <div class="poster">
+        <div class="sub-title">原来你也误会过搜狐</div>
+        <div class="phone">
+            <div class="status-bar"><span>9:41</span><span>📶 🔋 100%</span></div>
+            <div class="chat-header">
+                <span class="back-arrow">←</span>
+                <div class="avatar">露</div>
+                <span class="chat-name">露露</span>
+                <span class="menu-icon">⋯</span>
+            </div>
+            <div class="chat-area" id="chat1"></div>
+            <div class="input-bar"><span>🎤</span><div class="input-field"> 输入消息...</div><span>😊</span><span>➕</span></div>
+        </div>
+    </div>
+
+    <div class="poster">
+        <div class="sub-title">它不是一个旧名字</div>
+        <div class="phone">
+            <div class="status-bar"><span>9:41</span><span>📶 🔋 100%</span></div>
+            <div class="chat-header">
+                <span class="back-arrow">←</span>
+                <div class="avatar">露</div>
+                <span class="chat-name">露露</span>
+                <span class="menu-icon">⋯</span>
+            </div>
+            <div class="chat-area" id="chat2"></div>
+            <div class="input-bar"><span>🎤</span><div class="input-field"> 输入消息...</div><span>😊</span><span>➕</span></div>
+        </div>
+    </div>
+
+    <div class="poster">
+        <div class="sub-title">我更想把它叫作一座内容城</div>
+        <div class="phone">
+            <div class="status-bar"><span>9:41</span><span>📶 🔋 100%</span></div>
+            <div class="chat-header">
+                <span class="back-arrow">←</span>
+                <div class="avatar">露</div>
+                <span class="chat-name">露露</span>
+                <span class="menu-icon">⋯</span>
+            </div>
+            <div class="chat-area" id="chat3"></div>
+            <div class="input-bar"><span>🎤</span><div class="input-field"> 输入消息...</div><span>😊</span><span>➕</span></div>
+        </div>
+    </div>
+
+    <div class="poster">
+        <div class="sub-title">我炫耀的不是 offer</div>
+        <div class="phone">
+            <div class="status-bar"><span>9:41</span><span>📶 🔋 100%</span></div>
+            <div class="chat-header">
+                <span class="back-arrow">←</span>
+                <div class="avatar">露</div>
+                <span class="chat-name">露露</span>
+                <span class="menu-icon">⋯</span>
+            </div>
+            <div class="chat-area" id="chat4"></div>
+            <div class="input-bar"><span>🎤</span><div class="input-field"> 输入消息...</div><span>😊</span><span>➕</span></div>
+        </div>
+    </div>
+
+    <script>
+        const messages1 = [
+            { type: "my", content: "露露，我拿到搜狐的 offer 了。", time: "23:45" },
+            { type: "my", content: "对，就是那个你以为自己很熟、其实很久没认真看过的搜狐。", time: "23:45" },
+            { type: "other", content: "搜狐？你认真的？我对它的印象还停在“很老牌”诶。", time: "23:46" },
+            { type: "my", content: "我就知道你会这么说。", time: "23:46" },
+            { type: "my", content: "但后来我发现，很多人不是不了解搜狐，是只记得它的旧印象。", time: "23:47" },
+            { type: "system", content: "听过，不等于真的了解过。" }
+        ];
+        const messages2 = [
+            { type: "my", content: "今天的搜狐，早就不只是一个网页标签了。", time: "23:48" },
+            { type: "my", content: "它还有搜狐新闻 App、搜狐视频 App、手机端、PC 端，还有游戏业务。", time: "23:48" },
+            { type: "my", content: "它不是“还活着”，而是一直在运转。", time: "23:49" },
+            { type: "other", content: "等等，原来它不是只剩下一个老网站？", time: "23:49" },
+            { type: "my", content: "对。", time: "23:50" },
+            { type: "my", content: "而且最让我意外的是，它不是冷冰冰地“存在着”，而是一直在发生内容、连接人、制造表达。", time: "23:50" },
+            { type: "system", content: "不是过去式，而是进行时。" }
+        ];
+        const messages3 = [
+            { type: "my", content: "如果一定要我形容搜狐，我更想把它叫作一座内容城。", time: "23:52" },
+            { type: "my", content: "新闻像广场，财经像写字楼。", time: "23:52" },
+            { type: "my", content: "体育和娱乐像最热闹的街区，视频像剧场。", time: "23:53" },
+            { type: "my", content: "所以它在我眼里，根本不是“老门户”，而是一座还在发光的内容城。", time: "23:53" },
+            { type: "other", content: "你这个比喻有点戳我了。突然觉得它没那么“旧”了。", time: "23:54" },
+            { type: "system", content: "有些名字被记住了，却还没被重新理解。" }
+        ];
+        const messages4 = [
+            { type: "my", content: "最打动我的，其实不是它资历多老。", time: "23:56" },
+            { type: "my", content: "而是它明明被很多人记住，却还是值得被重新发现。", time: "23:56" },
+            { type: "my", content: "那种感觉不是“找到一份工作了”，而是“我好像要走进一个持续发生内容的地方”。", time: "23:57" },
+            { type: "other", content: "那你进去以后，要在这座“城”里干嘛？", time: "23:57" },
+            { type: "my", content: "用 AI 帮它把故事讲给更多人听。", time: "23:58" },
+            { type: "my", content: "所以，别笑我，我是真的有一点想炫耀——我去的不是一个空名字，而是一座到今天还在亮着灯的内容城。", time: "23:58" },
+            { type: "other", content: "好吧，我承认。我有一点羡慕了。", time: "23:59" },
+            { type: "system", content: "如果你也开始重新理解它，那我今晚这场小小的炫耀，就算成功了。" }
+        ];
+
+        function renderChat(containerId, msgs) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            msgs.forEach(msg => {
+                if (msg.type === 'my') {
+                    const nameDiv = document.createElement('div'); nameDiv.className = 'other-name'; nameDiv.innerText = '我'; nameDiv.style.textAlign = 'right'; container.appendChild(nameDiv);
+                    const row = document.createElement('div'); row.className = 'message-row my-message';
+                    const bubble = document.createElement('div'); bubble.className = 'bubble my-bubble'; bubble.innerHTML = msg.content.replace(/\n/g, '<br>');
+                    row.appendChild(bubble); container.appendChild(row);
+                    const timeSpan = document.createElement('div'); timeSpan.className = 'message-meta'; timeSpan.style.textAlign = 'right'; timeSpan.innerText = msg.time; container.appendChild(timeSpan);
+                } else if (msg.type === 'other') {
+                    const nameDiv = document.createElement('div'); nameDiv.className = 'other-name'; nameDiv.innerText = '露露'; container.appendChild(nameDiv);
+                    const row = document.createElement('div'); row.className = 'message-row other-message';
+                    const bubble = document.createElement('div'); bubble.className = 'bubble other-bubble'; bubble.innerHTML = msg.content.replace(/\n/g, '<br>');
+                    row.appendChild(bubble); container.appendChild(row);
+                    const timeSpan = document.createElement('div'); timeSpan.className = 'message-meta'; timeSpan.innerText = msg.time; container.appendChild(timeSpan);
+                } else if (msg.type === 'system') {
+                    const sys = document.createElement('div'); sys.className = 'system-tip'; sys.innerText = msg.content; container.appendChild(sys);
+                }
+            });
+        }
+        renderChat('chat1', messages1);
+        renderChat('chat2', messages2);
+        renderChat('chat3', messages3);
+        renderChat('chat4', messages4);
+    </script>
+</body>
+</html>
